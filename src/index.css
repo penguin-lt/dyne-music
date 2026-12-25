@@ -1,0 +1,443 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --qt-bg: #09090B;
+  --qt-surface: #131316;
+  --qt-surface-alt: #1C1C21;
+  --qt-border: rgba(245, 244, 240, 0.07);
+  --qt-border-strong: rgba(245, 244, 240, 0.14);
+  --qt-ink: #F5F4F0;
+  --qt-muted: #93928F;
+  --qt-accent: #EF5A43;
+  --qt-accent-ink: #FFFFFF;
+  --qt-accent-rgb: 239, 90, 67;
+  --qt-ink-rgb: 245, 244, 240;
+  --qt-scrim: rgba(9, 9, 11, 0.72);
+  --qt-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --qt-font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --qt-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --qt-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --qt-bg: #09090B;
+  --qt-surface: #131316;
+  --qt-surface-alt: #1C1C21;
+  --qt-border: rgba(245, 244, 240, 0.07);
+  --qt-border-strong: rgba(245, 244, 240, 0.14);
+  --qt-ink: #F5F4F0;
+  --qt-muted: #93928F;
+  --qt-accent: #EF5A43;
+  --qt-accent-ink: #FFFFFF;
+  --qt-accent-rgb: 239, 90, 67;
+  --qt-ink-rgb: 245, 244, 240;
+  --qt-scrim: rgba(9, 9, 11, 0.72);
+}
+
+@layer base {
+  html {
+    background-color: var(--qt-bg);
+    color: var(--qt-ink);
+    font-family: var(--qt-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--qt-ink-rgb), 0.16) transparent;
+  }
+
+  html::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: rgba(var(--qt-ink-rgb), 0.16);
+    border-radius: 9999px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--qt-ink-rgb), 0.28);
+  }
+
+  body {
+    background-color: var(--qt-bg);
+    color: var(--qt-ink);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  .dark body {
+    letter-spacing: 0.004em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--qt-font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--qt-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, [role="tab"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--qt-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle top ambient atmosphere tinted by theme accent */
+.qt-ambient-wash {
+  background:
+    radial-gradient(
+      80% 380px at 14% -50px,
+      rgba(var(--qt-accent-rgb), 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 320px at 90% -70px,
+      rgba(var(--qt-accent-rgb), 0.09),
+      transparent 74%
+    );
+}
+
+.qt-surface {
+  background-color: var(--qt-surface);
+  border: 1px solid var(--qt-border);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--qt-ink-rgb), 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.dark .qt-surface {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 4px 16px -6px rgba(0, 0, 0, 0.55);
+}
+
+.qt-surface-alt {
+  background-color: var(--qt-surface-alt);
+}
+
+.qt-divider {
+  border-color: var(--qt-border);
+}
+
+.qt-scrim {
+  background-color: var(--qt-scrim);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+}
+
+/* Floating Apple Music style translucent glass dock / mini-player */
+.qt-glass-dock {
+  background-color: rgba(18, 18, 22, 0.68);
+  backdrop-filter: blur(32px) saturate(210%);
+  -webkit-backdrop-filter: blur(32px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px -16px rgba(0, 0, 0, 0.78);
+}
+
+html:not(.dark) .qt-glass-dock {
+  background-color: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 18px 40px -16px rgba(0, 0, 0, 0.22);
+}
+
+/* Recessed translucent search field */
+.qt-search-shell {
+  background-color: rgba(var(--qt-ink-rgb), 0.068);
+  border: 1px solid rgba(var(--qt-ink-rgb), 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: background-color 200ms var(--qt-spring), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.qt-search-shell:focus-within {
+  background-color: rgba(var(--qt-ink-rgb), 0.1);
+  border-color: rgba(var(--qt-ink-rgb), 0.16);
+  box-shadow: 0 0 0 3px rgba(var(--qt-accent-rgb), 0.15);
+}
+
+/* Matte physical album artwork print elevation */
+.qt-art-frame {
+  box-shadow:
+    0 14px 32px -16px rgba(0, 0, 0, 0.38),
+    0 2px 6px -2px rgba(0, 0, 0, 0.14);
+}
+
+.dark .qt-art-frame {
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.075);
+}
+
+/* Low-profile glass mood chip */
+.qt-chip {
+  background-color: rgba(var(--qt-ink-rgb), 0.065);
+  color: var(--qt-ink);
+  border: 1px solid rgba(var(--qt-ink-rgb), 0.05);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms var(--qt-spring);
+}
+
+.qt-chip:hover {
+  background-color: rgba(var(--qt-ink-rgb), 0.115);
+}
+
+.qt-chip:active {
+  transform: scale(0.94);
+}
+
+.qt-chip-active {
+  background-color: var(--qt-ink);
+  color: var(--qt-bg);
+  border: 1px solid transparent;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+}
+
+.qt-btn-primary {
+  background-color: var(--qt-accent);
+  color: var(--qt-accent-ink);
+  box-shadow: 0 10px 24px -10px rgba(var(--qt-accent-rgb), 0.7);
+  transition: opacity 160ms var(--qt-spring), transform 180ms var(--qt-spring);
+}
+
+.qt-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.qt-btn-primary:active {
+  transform: scale(0.94);
+}
+
+.qt-btn-subtle {
+  background-color: rgba(var(--qt-ink-rgb), 0.055);
+  color: var(--qt-ink);
+  border: 1px solid var(--qt-border-strong);
+  transition: background-color 160ms ease, transform 180ms var(--qt-spring);
+}
+
+.qt-btn-subtle:hover {
+  background-color: rgba(var(--qt-ink-rgb), 0.1);
+}
+
+.qt-btn-subtle:active {
+  transform: scale(0.95);
+}
+
+/* Custom hairline range scrubber */
+input[type='range'].qt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].qt-range::-webkit-slider-runnable-track {
+  height: 3.5px;
+  border-radius: 9999px;
+  background: var(--qt-border-strong);
+}
+
+input[type='range'].qt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--qt-ink);
+  margin-top: -4.75px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 160ms var(--qt-spring), background-color 140ms;
+}
+
+input[type='range'].qt-range:hover::-webkit-slider-thumb,
+input[type='range'].qt-range:active::-webkit-slider-thumb {
+  transform: scale(1.24);
+  background: var(--qt-ink);
+}
+
+input[type='range'].qt-range::-moz-range-track {
+  height: 3.5px;
+  border-radius: 9999px;
+  background: var(--qt-border-strong);
+}
+
+input[type='range'].qt-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--qt-ink);
+}
+
+/* Safe-area spacing for iOS standalone PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Hide scrollbars on horizontal carousels & filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tactile spring press scale */
+.qt-press {
+  transition: transform 190ms var(--qt-spring), background-color 180ms ease;
+}
+.qt-press:active {
+  transform: scale(0.965);
+}
+
+/* Apple Music living artwork aura drift (GPU-only) */
+@keyframes qt-aura-drift {
+  0% {
+    transform: scale(1.45) translate3d(-2%, -1%, 0) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.58) translate3d(2%, 2%, 0) rotate(4deg);
+  }
+  100% {
+    transform: scale(1.45) translate3d(-2%, -1%, 0) rotate(0deg);
+  }
+}
+
+.animate-qt-aura {
+  animation: qt-aura-drift 26s ease-in-out infinite;
+}
+
+/* Subtle live equalizer bars */
+@keyframes qt-eq {
+  0%, 100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.qt-eq-bar {
+  transform-origin: bottom;
+  animation: qt-eq 880ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Smooth view settle */
+@keyframes qt-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-qt-fade-up {
+  animation: qt-fade-up 240ms var(--qt-spring) forwards;
+}
+
+/* Full-screen Now Playing rise transition */
+@keyframes qt-deck-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-qt-deck-in {
+  animation: qt-deck-in 340ms var(--qt-spring);
+}
+
+/* Gesture feedback animation (compositor-only) */
+@keyframes qt-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+.animate-qt-pop {
+  animation: qt-pop 540ms var(--qt-spring) forwards;
+}
+
+@keyframes qt-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-qt-slide-up {
+  animation: qt-slide-up 280ms var(--qt-spring) forwards;
+}
+
+@keyframes qt-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-qt-sheet-up {
+  animation: qt-sheet-up 300ms var(--qt-spring) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

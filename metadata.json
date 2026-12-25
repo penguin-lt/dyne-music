@@ -1,0 +1,6 @@
+{
+  "name": "Dyne Music",
+  "description": "A minimalist, privacy-focused YouTube client powered by the YouTube Embed API with distraction blocking, background playback, custom themes, touch gestures, and offline PWA caching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
